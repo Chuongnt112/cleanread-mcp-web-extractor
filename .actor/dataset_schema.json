@@ -1,0 +1,45 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "ok": { "type": "boolean" },
+      "url": { "type": "string" },
+      "fetchedAt": { "type": "string" },
+      "durationMs": { "type": "integer" },
+      "charCount": { "type": "integer" },
+      "estimatedTokens": { "type": "integer" },
+      "truncated": { "type": "boolean" },
+      "metadata": { "type": "object" },
+      "markdown": { "type": "string" },
+      "error": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Extracted Pages Overview",
+      "transformation": {
+        "fields": [
+          "ok",
+          "url",
+          "metadata.title",
+          "estimatedTokens",
+          "durationMs",
+          "markdown"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ok": { "label": "Success", "format": "boolean" },
+          "url": { "label": "URL", "format": "link" },
+          "metadata.title": { "label": "Title", "format": "text" },
+          "estimatedTokens": { "label": "Est. Tokens", "format": "number" },
+          "durationMs": { "label": "Latency (ms)", "format": "number" },
+          "markdown": { "label": "LLM Markdown", "format": "text" }
+        }
+      }
+    }
+  }
+}
+

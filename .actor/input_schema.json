@@ -1,0 +1,44 @@
+{
+  "title": "CleanRead MCP Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target URLs",
+      "type": "array",
+      "description": "List of up to 25 public HTTP/HTTPS URLs to extract into clean LLM-ready Markdown and structured metadata.",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 25,
+      "prefill": [
+        "https://example.com"
+      ]
+    },
+    "maxCharsPerPage": {
+      "title": "Max Characters Per Page",
+      "type": "integer",
+      "description": "Token-budget cap for extracted Markdown per URL.",
+      "default": 24000,
+      "minimum": 500,
+      "maximum": 200000
+    },
+    "includeLinks": {
+      "title": "Include Outbound Links",
+      "type": "boolean",
+      "description": "Return deduplicated canonical and outbound links extracted from each page.",
+      "default": true
+    },
+    "timeoutMs": {
+      "title": "HTTP Timeout (ms)",
+      "type": "integer",
+      "description": "Per-URL network timeout in milliseconds.",
+      "default": 12000,
+      "minimum": 2000,
+      "maximum": 30000
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}
+

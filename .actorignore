@@ -1,0 +1,9 @@
+node_modules/
+storage/
+tests/
+examples/
+glama.json
+server.json
+.git/
+.DS_Store
+*.log

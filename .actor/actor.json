@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "cleanread-mcp-web-extractor",
+  "title": "CleanRead MCP — Multi-URL Web to LLM Markdown & Metadata",
+  "description": "Fast, token-optimized HTTP web-to-Markdown and structured metadata extractor with built-in Model Context Protocol (MCP) Server for Claude, Cursor, Windsurf, and n8n.",
+  "version": "1.0",
+  "usesStandbyMode": true,
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

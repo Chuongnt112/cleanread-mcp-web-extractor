@@ -1,0 +1,37 @@
+{
+  "name": "cleanread-mcp-web-extractor",
+  "version": "1.0.4",
+  "description": "OOP/SOLID Apify Actor & Model Context Protocol (MCP) Server converting up to 25 web pages per call into token-efficient LLM Markdown and structured metadata with built-in SSRF protection.",
+  "license": "MIT",
+  "homepage": "https://apify.com/izzy33/cleanread-mcp-web-extractor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chuongnt112/cleanread-mcp-web-extractor.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "apify",
+    "apify-actor",
+    "markdown",
+    "web-extractor",
+    "rag",
+    "llm",
+    "n8n"
+  ],
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "standby": "APIFY_META_ORIGIN=STANDBY node src/main.js",
+    "mcp:stdio": "node src/stdioServer.js",
+    "test": "node tests/test_extractor.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

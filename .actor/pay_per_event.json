@@ -1,0 +1,19 @@
+{
+  "events": {
+    "apify-default-dataset-item": {
+      "title": "Successfully Extracted Page",
+      "description": "Charged per URL cleanly converted into LLM-ready Markdown and structured metadata.",
+      "priceUsd": 0.005
+    },
+    "actor-start": {
+      "title": "Actor Run Start",
+      "description": "Charged once per Actor batch run initialization.",
+      "priceUsd": 0.002
+    },
+    "mcp-tool-call": {
+      "title": "MCP Standby Tool Call",
+      "description": "Charged per live MCP tool call served over Streamable HTTP (/mcp).",
+      "priceUsd": 0.006
+    }
+  }
+}
