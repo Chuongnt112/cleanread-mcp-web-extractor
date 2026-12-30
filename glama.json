@@ -2,5 +2,8 @@
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "maintainers": [
     "Chuongnt112"
-  ]
+  ],
+  "name": "cleanread-mcp-web-extractor",
+  "description": "Lightweight HTTP Apify Actor and Streamable HTTP MCP Server converting up to 25 URLs per call into clean, token-optimized Markdown and structured metadata with SSRF protection.",
+  "type": "mcp_server"
 }
