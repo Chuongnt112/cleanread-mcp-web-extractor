@@ -1,0 +1,38 @@
+{
+  "name": "Weekly Mobile App Competitor Review & Crash Monitor (AppPulse MCP)",
+  "nodes": [
+    {
+      "name": "Weekly Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300],
+      "parameters": {
+        "rule": { "interval": [{ "field": "weeks", "weeksInterval": 1 }] }
+      }
+    },
+    {
+      "name": "Fetch Dual-Store Reviews & ASO Insights (AppPulse MCP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/izzy33~apppulse-store-reviews-mcp/run-sync-get-dataset-items?memory=256",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.APIFY_TOKEN}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"action\":\"reviews\",\"store\":\"both\",\"appIds\":[\"com.whatsapp\",\"310633997\"],\"country\":\"us\",\"language\":\"en\",\"maxReviewsPerApp\":50}"
+      }
+    }
+  ],
+  "connections": {
+    "Weekly Schedule": {
+      "main": [[{ "node": "Fetch Dual-Store Reviews & ASO Insights (AppPulse MCP)", "type": "main", "index": 0 }]]
+    }
+  }
+}

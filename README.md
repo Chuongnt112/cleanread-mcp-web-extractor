@@ -162,6 +162,15 @@ When running the managed version on [Apify Store](https://apify.com/izzy33/clean
 
 ---
 
+## More Lightweight 256 MB HTTP & MCP Actors by `izzy33`
+
+- **[AppPulse MCP](https://apify.com/izzy33/apppulse-store-reviews-mcp)** — Google Play & Apple App Store reviews, details & ASO version-regression insights.
+- **[LeadStack MCP](https://apify.com/izzy33/leadstack-contacts-tech-mcp)** — B2B website email, phone, social profile & 45+ tech stack finder.
+- **[GeoAudit MCP](https://apify.com/izzy33/geoaudit-seo-ai-readiness-mcp)** — Technical SEO, GEO/AI crawler readiness (8 AI bots), `llms.txt`, sitemaps & security auditor.
+- **[FeedPulse MCP](https://apify.com/izzy33/feedpulse-rss-hn-github-mcp)** — Multi-source RSS/Atom, Hacker News & GitHub Releases AI digest aggregator.
+
+---
+
 ## License
 
 MIT License — see [LICENSE](LICENSE).

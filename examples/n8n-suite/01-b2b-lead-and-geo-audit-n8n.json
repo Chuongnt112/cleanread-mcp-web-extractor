@@ -1,0 +1,58 @@
+{
+  "name": "B2B Lead & SEO/GEO Audit Pipeline (LeadStack + GeoAudit MCP)",
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 300],
+      "parameters": {}
+    },
+    {
+      "name": "Enrich Contacts & Tech Stack (LeadStack MCP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 220],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/izzy33~leadstack-contacts-tech-mcp/run-sync-get-dataset-items?memory=256",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.APIFY_TOKEN}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"domains\":[\"https://apify.com\",\"https://stripe.com\"],\"maxSubpagesPerDomain\":3,\"concurrency\":4}"
+      }
+    },
+    {
+      "name": "Audit SEO, GEO & llms.txt (GeoAudit MCP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 400],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/izzy33~geoaudit-seo-ai-readiness-mcp/run-sync-get-dataset-items?memory=256",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.APIFY_TOKEN}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"domains\":[\"https://apify.com\",\"https://stripe.com\"],\"checkSitemap\":true}"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[
+        { "node": "Enrich Contacts & Tech Stack (LeadStack MCP)", "type": "main", "index": 0 },
+        { "node": "Audit SEO, GEO & llms.txt (GeoAudit MCP)", "type": "main", "index": 0 }
+      ]]
+    }
+  }
+}

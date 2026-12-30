@@ -1,0 +1,38 @@
+{
+  "name": "Daily AI & GitHub Releases Slack Digest (FeedPulse MCP)",
+  "nodes": [
+    {
+      "name": "Daily 08:00 Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300],
+      "parameters": {
+        "rule": { "interval": [{ "field": "hours", "hoursInterval": 24 }] }
+      }
+    },
+    {
+      "name": "Aggregate RSS + HN + GitHub Releases (FeedPulse MCP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/izzy33~feedpulse-rss-hn-github-mcp/run-sync-get-dataset-items?memory=256",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.APIFY_TOKEN}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"rssUrls\":[\"https://blog.apify.com/rss/\",\"https://github.blog/changelog/feed/\"],\"githubRepos\":[\"apify/apify-sdk-js\",\"modelcontextprotocol/servers\"],\"hackerNewsQuery\":\"MCP\",\"sinceHours\":24,\"maxItemsPerSource\":10}"
+      }
+    }
+  ],
+  "connections": {
+    "Daily 08:00 Trigger": {
+      "main": [[{ "node": "Aggregate RSS + HN + GitHub Releases (FeedPulse MCP)", "type": "main", "index": 0 }]]
+    }
+  }
+}
